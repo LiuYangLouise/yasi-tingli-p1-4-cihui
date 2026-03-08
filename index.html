@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reborn雅思听力词汇 · 黑皮书</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', 'Noto Sans SC', sans-serif;
+            background-color: #1A1A1A;
+            color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode {
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            min-height: 600px;
+            background-color: #1A1A1A;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        body.light-mode .container {
+            background-color: #FFFFFF;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Logo区域样式 */
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        /* 蜂窝状六边形图标 */
+        .hexagon-icon {
+            position: relative;
+            width: 60px;
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .hexagon {
+            position: absolute;
+            width: 60px;
+            height: 70px;
+            background-color: transparent;
+            border: 2px solid #FFFFFF;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode .hexagon {
+            border-color: #1A1A1A;
+        }
+        
+        .hexagon:nth-child(1) {
+            top: 0;
+            left: 0;
+        }
+        
+        .hexagon:nth-child(2) {
+            top: 10px;
+            left: 35px;
+            transform: scale(0.85);
+            opacity: 0.8;
+        }
+        
+        .hexagon:nth-child(3) {
+            top: 10px;
+            left: -35px;
+            transform: scale(0.85);
+            opacity: 0.8;
+        }
+        
+        .hexagon:nth-child(4) {
+            top: 40px;
+            left: 18px;
+            transform: scale(0.7);
+            opacity: 0.6;
+        }
+        
+        .hexagon:nth-child(5) {
+            top: 40px;
+            left: -18px;
+            transform: scale(0.7);
+            opacity: 0.6;
+        }
+        
+        /* Logo文字样式 - 调整使黑/白皮书和雅思词汇同行 */
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        /* 小屏适配折行 */
+        @media (max-width: 680px) {
+            .logo-text {
+                font-size: 2rem;
+                white-space: normal;
+                text-align: center;
+                line-height: 1.3;
+            }
+            .logo-container {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.7rem;
+            }
+        }
+        
+        body.light-mode .logo-text {
+            color: #1A1A1A;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #CCCCCC;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode .subtitle {
+            color: #666666;
+        }
+        
+        /* 主要内容区域 */
+        .main-content {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #CCCCCC;
+            margin-bottom: 50px;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode .description {
+            color: #666666;
+        }
+        
+        /* 按钮区域 - 网格排布 */
+        .button-section {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .button {
+            background-color: #262626;
+            border: none;
+            border-radius: 8px;
+            padding: 18px 24px;
+            color: #FFFFFF;
+            font-size: 1.1rem;
+            font-weight: 400; /* 默认非粗体 */
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 1px;
+            text-decoration: none; /* 去除下划线 (若使用a标签) */
+            border: none;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        body.light-mode .button {
+            background-color: #F0F0F0;
+            color: #1A1A1A;
+        }
+        
+        .button:hover {
+            background-color: #2E2E2E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-weight: 600; /* 鼠标悬停粗体 */
+        }
+        
+        body.light-mode .button:hover {
+            background-color: #E5E5E5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+        
+        .button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 底部信息区域 */
+        .footer {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #262626;
+            font-size: 0.9rem;
+            color: #999999;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        body.light-mode .footer {
+            border-top-color: #E0E0E0;
+            color: #666666;
+        }
+        
+        .copyright {
+            font-weight: 300;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        body.light-mode .copyright {
+            color: #666666;
+        }
+        
+        .date-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .date-container {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .date-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 50px;
+        }
+        
+        .date-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+        
+        body.light-mode .date-value {
+            color: #1A1A1A;
+        }
+        
+        .date-label {
+            font-size: 0.8rem;
+            color: #999999;
+            transition: all 0.3s ease;
+            margin-top: 4px;
+        }
+        
+        body.light-mode .date-label {
+            color: #666666;
+        }
+        
+        .weekday {
+            font-size: 1rem;
+            color: #CCCCCC;
+            font-weight: 400;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode .weekday {
+            color: #666666;
+        }
+        
+        .for-every-reborner {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #CCCCCC;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+        
+        body.light-mode .for-every-reborner {
+            color: #666666;
+        }
+        
+        /* 滑动切换区域 */
+        .theme-slider-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .theme-slider {
+            width: 60px;
+            height: 30px;
+            background-color: #262626;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode .theme-slider {
+            background-color: #E0E0E0;
+        }
+        
+        .slider-dot {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode .slider-dot {
+            background-color: #1A1A1A;
+            left: 33px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                min-height: 500px;
+            }
+            
+            .button-section {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .date-container {
+                gap: 6px;
+            }
+            
+            .date-value {
+                font-size: 1.6rem;
+            }
+            
+            .theme-slider-container {
+                top: 15px;
+                right: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .hexagon-icon {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .button {
+                padding: 16px 20px;
+                font-size: 1rem;
+            }
+            
+            .date-container {
+                gap: 4px;
+            }
+            
+            .date-value {
+                font-size: 1.4rem;
+            }
+            
+            .theme-slider-container {
+                top: 10px;
+                right: 10px;
+            }
+        }
+        
+        /* 六边形一起出现和消失的循环动画 */
+        @keyframes hexagonGroupAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotate(10deg);
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+            80% {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8) rotate(-10deg);
+            }
+        }
+        
+        .hexagon {
+            animation: hexagonGroupAppear 3.5s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        /* 所有六边形同时开始动画，保持同步 */
+        .hexagon:nth-child(1) { animation-delay: 0s; }
+        .hexagon:nth-child(2) { animation-delay: 0s; }
+        .hexagon:nth-child(3) { animation-delay: 0s; }
+        .hexagon:nth-child(4) { animation-delay: 0s; }
+        .hexagon:nth-child(5) { animation-delay: 0s; }
+        
+        /* 涟漪动画 */
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 主题切换滑块 -->
+        <div class="theme-slider-container">
+            <div class="theme-slider" id="themeSlider">
+                <div class="slider-dot"></div>
+            </div>
+        </div>
+        
+        <!-- Logo区域: Reborn雅思听力词汇 + 黑/白皮书 保持同行 (通过flex-wrap处理极端小屏) -->
+        <div class="logo-section">
+            <div class="logo-container">
+                <div class="hexagon-icon">
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                </div>
+                <!-- 动态logo文本: 后续通过JS切换“黑/白皮书”，同时保留“Reborn雅思听力词汇”前缀 -->
+                <div class="logo-text" id="logoText">Reborn雅思听力词汇 黑皮书</div>
+            </div>
+            <div class="subtitle">Veni • Vidi • Vici</div>
+        </div>
+        
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <p class="description" id="description">
+                这是一个专注于提升你语言能力的工具平台。我们通过简洁的界面和直观的交互，帮助你熟记词汇表达、提升外语理解能力等。
+            </p>
+            
+            <!-- 按钮区域：四个part，点击跳转指定链接（新标签页打开） -->
+            <div class="button-section">
+                <!-- 使用 button 元素，但通过 onclick 跳转，保留所有样式/涟漪效果；也可以直接用a标签但为了一致性保留button -->
+                <button class="button" id="btnPart1">Part 1</button>
+                <button class="button" id="btnPart2">Part 2</button>
+                <button class="button" id="btnPart3">Part 3</button>
+                <button class="button" id="btnPart4">Part 4</button>
+            </div>
+        </div>
+        
+        <!-- 底部信息 -->
+        <div class="footer">
+            <div class="copyright" id="copyright">天天进步，每日新生</div>
+            <div class="date-section">
+                <div class="date-container">
+                    <div class="date-item">
+                        <div class="date-value" id="year">2026</div>
+                        <div class="date-label">年</div>
+                    </div>
+                    <div class="date-item">
+                        <div class="date-value" id="month">01</div>
+                        <div class="date-label">月</div>
+                    </div>
+                    <div class="date-item">
+                        <div class="date-value" id="day">15</div>
+                        <div class="date-label">日</div>
+                    </div>
+                </div>
+                <div class="weekday" id="weekday">星期三</div>
+                <div class="for-every-reborner">FOR EVERY REBORNER</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 获取当前日期
+        function getCurrentDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            
+            // 获取星期几
+            const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const weekday = weekdays[now.getDay()];
+            
+            return { year, month, day, weekday };
+        }
+        
+        // 更新日期显示
+        function updateDateDisplay() {
+            const date = getCurrentDate();
+            document.getElementById('year').textContent = date.year;
+            document.getElementById('month').textContent = date.month;
+            document.getElementById('day').textContent = date.day;
+            document.getElementById('weekday').textContent = date.weekday;
+        }
+        
+        // 主题切换功能 + 更新logo文字 (保留“Reborn雅思听力词汇” + 黑/白皮书)
+        function setupThemeToggle() {
+            const themeSlider = document.getElementById('themeSlider');
+            const body = document.body;
+            const logoText = document.getElementById('logoText');
+            
+            themeSlider.addEventListener('click', function() {
+                body.classList.toggle('light-mode');
+                
+                // 切换Logo文字：始终以“Reborn雅思听力词汇”开头，后面跟“黑皮书”或“白皮书”
+                if (body.classList.contains('light-mode')) {
+                    logoText.textContent = 'Reborn雅思听力词汇 白皮书';
+                } else {
+                    logoText.textContent = 'Reborn雅思听力词汇 黑皮书';
+                }
+                
+                // 保存主题偏好
+                localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+            });
+            
+            // 检查保存的主题偏好
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                body.classList.add('light-mode');
+                logoText.textContent = 'Reborn雅思听力词汇 白皮书';
+            } else {
+                // 确保初始状态为黑皮书（默认深色）
+                logoText.textContent = 'Reborn雅思听力词汇 黑皮书';
+            }
+        }
+        
+        // 按钮跳转逻辑 + 保留原有的涟漪/悬停效果
+        function setupButtonActions() {
+            // 四个part对应的链接（按照要求）
+            const partLinks = {
+                btnPart1: 'https://liuyanglouise.github.io/yasi-tingli-01-zhen/',
+                btnPart2: 'https://liuyanglouise.github.io/yasi-tingli-p1/',
+                btnPart3: 'https://liuyanglouise.github.io/yasi-tingli-p3/',
+                btnPart4: 'https://liuyanglouise.github.io/yasi-tingli-p4/'
+            };
+
+            // 为每个按钮添加点击跳转（同时保留原有的涟漪效果，在后续的setupButtonHoverEffects中已有涟漪）
+            // 但为了防止覆盖，在涟漪效果里已经定义了click事件，我们需要在那里面也执行跳转。
+            // 为了避免重复，我们将在下方的setupButtonHoverEffects中整合跳转逻辑。
+            // 此处定义映射关系，稍后在setupButtonHoverEffects中使用。
+            return partLinks;
+        }
+        
+        // 按钮悬停效果 + 涟漪 + 跳转 (集成)
+        function setupButtonHoverEffects(linkMap) {
+            const buttons = document.querySelectorAll('.button');
+            
+            buttons.forEach(button => {
+                // 鼠标移入时加粗字体
+                button.addEventListener('mouseenter', function() {
+                    this.style.fontWeight = '600';
+                });
+                
+                // 鼠标移出时恢复原字体
+                button.addEventListener('mouseleave', function() {
+                    this.style.fontWeight = '400';
+                });
+                
+                // 点击效果 + 跳转
+                button.addEventListener('click', function(e) {
+                    // 创建涟漪效果
+                    const ripple = document.createElement('div');
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.backgroundColor = document.body.classList.contains('light-mode') 
+                        ? 'rgba(26, 26, 26, 0.2)' 
+                        : 'rgba(255, 255, 255, 0.3)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    // 设置涟漪大小
+                    const size = Math.max(this.clientWidth, this.clientHeight);
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    
+                    // 设置涟漪位置
+                    const rect = this.getBoundingClientRect();
+                    ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+                    ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    // 移除涟漪元素
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                    
+                    // 获取对应的跳转链接 (根据按钮ID)
+                    const buttonId = this.id;
+                    let url = '';
+                    if (buttonId === 'btnPart1') url = linkMap.btnPart1;
+                    else if (buttonId === 'btnPart2') url = linkMap.btnPart2;
+                    else if (buttonId === 'btnPart3') url = linkMap.btnPart3;
+                    else if (buttonId === 'btnPart4') url = linkMap.btnPart4;
+                    
+                    if (url) {
+                        // 延迟一点点跳转，让涟漪效果可见，提高体验
+                        setTimeout(() => {
+                            window.open(url, '_blank'); // 在新标签页打开
+                        }, 150);
+                    } else {
+                        console.log(`未知按钮: ${buttonId}`);
+                    }
+                });
+            });
+        }
+        
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDateDisplay();
+            const linkMap = setupButtonActions();   // 获取链接映射
+            setupThemeToggle();                     // 主题切换 (包含了logo初始化)
+            setupButtonHoverEffects(linkMap);       // 悬停、涟漪和跳转
+            
+            // 设置页面标题 (保留雅思听力词汇特色)
+            document.title = 'Reborn雅思听力词汇 - 黑皮书';
+            
+            // 更新日期每24小时
+            setInterval(updateDateDisplay, 24 * 60 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>
